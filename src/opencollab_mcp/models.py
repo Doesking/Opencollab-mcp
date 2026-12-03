@@ -56,7 +56,13 @@ def _validate_scope(value: str) -> str:
 
 class MatchMeInput(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
-    username: str = Field(..., description="GitHub username", min_length=1, max_length=39, pattern=LOGIN_PATTERN,)
+    username: str = Field(
+        ...,
+        description="GitHub username",
+        min_length=1,
+        max_length=39,
+        pattern=LOGIN_PATTERN,
+    )
     difficulty: Literal["beginner", "intermediate"] = Field(
         default="beginner",
         description='beginner searches label:"good first issue","good-first-issue","beginner","first-timers-only"; intermediate searches label:"help wanted","help-wanted","intermediate"',
@@ -66,14 +72,6 @@ class MatchMeInput(BaseModel):
         description="Max number of issues to return (1-30)",
         ge=1,
         le=30,
-    )
-
-
-class UsernameInput(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
-    username: str = Field(
-        ..., description="GitHub username", min_length=1, max_length=39,
-        pattern=LOGIN_PATTERN,
     )
 
 

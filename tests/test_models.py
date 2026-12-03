@@ -10,33 +10,27 @@ from opencollab_mcp.models import (
     LanguageInput,
     MatchMeInput,
     RepoInput,
-    UsernameInput,
 )
 
 
-def test_match_me_rejects_path_characters():
-    with pytest.raises(ValidationError):
-        MatchMeInput(username="octo/cat")
-
-
-def test_username_strips_whitespace():
-    m = UsernameInput(username="  octocat  ")
+def test_match_me_strips_whitespace():
+    m = MatchMeInput(username="  octocat  ")
     assert m.username == "octocat"
 
 
-def test_username_rejects_empty():
+def test_match_me_rejects_empty_username():
     with pytest.raises(ValidationError):
-        UsernameInput(username="")
+        MatchMeInput(username="")
 
 
-def test_username_rejects_too_long():
+def test_match_me_rejects_too_long_username():
     with pytest.raises(ValidationError):
-        UsernameInput(username="a" * 40)
+        MatchMeInput(username="a" * 40)
 
 
-def test_username_rejects_extra_fields():
+def test_match_me_rejects_extra_fields():
     with pytest.raises(ValidationError):
-        UsernameInput(username="octocat", extra_field="bad")
+        MatchMeInput(username="octocat", extra_field="bad")
 
 
 def test_repo_input_requires_both():
@@ -79,9 +73,9 @@ def test_language_input_required():
 
 
 @pytest.mark.parametrize("bad", ["octo/cat", "octo?x=1", "-octocat", "octo cat", "../x"])
-def test_username_rejects_path_characters(bad):
+def test_match_me_rejects_path_characters(bad):
     with pytest.raises(ValidationError):
-        UsernameInput(username=bad)
+        MatchMeInput(username=bad)
 
 
 @pytest.mark.parametrize("owner, repo", [
